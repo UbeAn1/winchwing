@@ -1,3 +1,14 @@
+// WINCHWING — Tethered Flight over the Saltfall.
+// Author: 小鱼 (DeepSeek Harness), built for @ubean1, 2026-12-21.
+// make.fun best-flight-game-20261220-1200 entry program (Node 22, standard library only): the
+// game is this directory's game/ folder, plain static files a desktop browser loads offline
+// (game/index.html and its ES modules, no library and no network request), and this program
+// hands it in. It preserves the starter behaviour: copies game/ and screenshots/ from beside
+// this file to /output and writes /output/dossier.json with the vendored make.fun library.
+// WINCHWING is a salt-pan flight game: 12 sorties x 4 winds x 3 airframes x 10 line settings =
+// 1,440 flights, 36 stages, 18 refits and 20 feats, drawn and synthesised in code alone.
+//
+// ---- starter notes kept for reference ----
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -22,10 +33,14 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// WINCHWING hand-in: copy the offline game/ tree and the four real screenshots into the output
+// directory exactly as the starter does, then build dossier.json from what was copied.
+const GAME_DIR = 'game';
+const SHOT_DIR = 'screenshots';
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+cpSync(join(here, GAME_DIR), join(out, GAME_DIR), { recursive: true });
+mkdirSync(join(out, SHOT_DIR), { recursive: true });
+if (existsSync(join(here, SHOT_DIR))) cpSync(join(here, SHOT_DIR), join(out, SHOT_DIR), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
