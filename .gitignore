@@ -1,0 +1,4 @@
+# The rebuilt copies of game/ and screenshots/ created by `main.ts` are local build output;
+# out/dossier.json itself is tracked as the generated hand-in summary.
+out/game/
+out/screenshots/
